@@ -48,11 +48,9 @@ export default function AdminRoute() {
     );
   }
 
-  // إذا لم يكن owner، قم بتحويله للصفحة الرئيسية أو الـ account
   if (!isAdmin) {
     return <Navigate to="/home" replace />;
   }
 
-  // إذا كان owner، اسمح له بالدخول لعرض لوحة التحكم
   return <Outlet />;
 }

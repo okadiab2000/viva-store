@@ -46,7 +46,6 @@ export default function DealsPage() {
     },
   });
 
-  // عرض المنتجات التي لا يزال وقت عرضها سارياً فقط
   const activeDeals = products.filter((p: any) => {
     const pricing = getProductPricing(p);
     if (!pricing.isDealActive) return false;

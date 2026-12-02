@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { FaChevronDown } from "react-icons/fa";
-import { useLanguage } from "../context/LanguageContext"; // مسار الـ Context اللي عملناه فوق
+import { useLanguage } from "../context/LanguageContext";
 
 type Country = {
   code: string;
@@ -20,7 +20,6 @@ export default function CountryDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // تحديد الدولة الحالية بناءً على اللغة المفعلة
   const currentCountry = countries.find((c) => c.lang === lang) || countries[0];
 
   useEffect(() => {
@@ -58,7 +57,7 @@ export default function CountryDropdown() {
               <button
                 key={country.code}
                 onClick={() => {
-                  setLang(country.lang); // تغيير لغة الموقع بالكامل
+                  setLang(country.lang);
                   setIsOpen(false);
                 }}
                 className={`w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-left transition ${

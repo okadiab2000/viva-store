@@ -6,13 +6,13 @@ import {
   FaPlus,
   FaMinus,
 } from "react-icons/fa";
-import { useCart } from "@/hooks/useContext"; // مسار الـ Hook الخاص بك
+import { useCart } from "@/hooks/useContext";
 import { type Product } from "@/hooks/useProducts";
 import { getProductPricing } from "@/utils/dealPricing";
 import CheckoutModal from "@/features/cart/CheckoutModal";
 import { useState } from "react";
 
-// تحديد نوع المنتج داخل السلة ليتضمن الكمية (Quantity)
+// (Quantity)
 type CartItem = Product & {
   quantity: number;
 };

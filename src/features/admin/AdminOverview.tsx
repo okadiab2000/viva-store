@@ -24,7 +24,6 @@ export default function AdminOverview() {
   >("products");
   const [timeRange, setTimeRange] = useState<string>("1M"); // الخيارات: 1W, 2W, 1M, 3M, 6M, 9M, 12M
 
-  // جلب الإحصائيات العامة
   const { data: stats, isLoading } = useQuery({
     queryKey: ["admin-stats"],
     queryFn: async () => {
@@ -53,9 +52,7 @@ export default function AdminOverview() {
     },
   });
 
-  // توليد بيانات وهمية/تحليلية للرسم البياني بناءً على الفترة الزمنية المختارة والمقياس المحدد
   const getChartData = () => {
-    // هنا نقدر نخصص عدد النقاط بناءً على الـ timeRange (أسبوعي، شهر، إلخ)
     const pointsCount =
       timeRange === "1W"
         ? 7
@@ -200,7 +197,7 @@ export default function AdminOverview() {
         </div>
       </div>
 
-      {/* قسم الرسم البياني التفاعلي */}
+      {/* chart */}
       <div className="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
@@ -239,7 +236,7 @@ export default function AdminOverview() {
           </div>
         </div>
 
-        {/* عرض الرسم البياني بـ Recharts */}
+        {/* Recharts */}
         <div className="h-72 w-full pt-4">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart

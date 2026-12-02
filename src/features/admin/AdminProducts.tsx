@@ -257,9 +257,7 @@ export default function AdminProducts() {
         </button>
       </div>
 
-      {/* شريط البحث والترتيب */}
       <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* خانة البحث بالاسم */}
         <div className="relative w-full sm:w-80 flex items-center">
           <Search className="absolute left-3 text-gray-400 w-4 h-4 pointer-events-none" />
           <input
@@ -376,7 +374,7 @@ export default function AdminProducts() {
         </div>
       )}
 
-      {/* نافذة الإضافة والتعديل (Modal) */}
+      {/* (Modal) */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto py-10">
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl relative border border-gray-100 my-auto">
@@ -544,7 +542,7 @@ export default function AdminProducts() {
                 )}
               </div>
 
-              {/* قسم الوصف (Description) */}
+              {/* (Description) */}
               <div className="flex flex-col gap-1">
                 <div className="flex justify-between items-center flex-wrap gap-2">
                   <label className="text-[10px] font-bold text-gray-500 uppercase">

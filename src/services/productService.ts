@@ -19,7 +19,6 @@ export type ProductsResponse = {
   pages: number;
 };
 
-// دالة مساعدة للتحقق مما إذا كان المعرّف UUID حقيقي أم نص بحث عشوائي
 const isValidUUID = (uuid: string) => {
   const uuidRegex =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -31,12 +30,11 @@ export async function productService(
   limit = 30,
   search = "",
   id = "",
-  category = "", // <-- أضفنا معامل القسم هنا
+  category = "",
 ) {
   try {
     let query = supabase.from("products").select("*", { count: "exact" });
 
-    // 1. البحث بالـ ID
     if (id) {
       if (isValidUUID(id)) {
         query = query.eq("id", id);
@@ -45,17 +43,14 @@ export async function productService(
       }
     }
 
-    // 2. الفلترة حسب الـ Category (sub_category_1)
     if (category && category.trim() !== "") {
       query = query.eq("sub_category_1", category.trim());
     }
 
-    // 3. البحث النصي
     if (search && search.trim() !== "") {
       query = query.ilike("title", `%${search.trim()}%`);
     }
 
-    // 4. التقسيم لصفحات (Pagination)
     const from = (page - 1) * limit;
     const to = from + limit - 1;
     query = query.range(from, to);
@@ -66,7 +61,6 @@ export async function productService(
 
     const rawProducts = data || [];
 
-    // 4. معالجة البيانات وتوحيد مسارات الصور
     const productsWithNormalizedData = rawProducts.map((product: any) => {
       let mainImg = "https://via.placeholder.com/150";
 

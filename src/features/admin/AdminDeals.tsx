@@ -103,7 +103,6 @@ export default function AdminDeals() {
         Date.now() + Number(durationHours) * 60 * 60 * 1000,
       ).toISOString();
 
-      // 1. تفعيل العرض بالخصم والمدة الجديدة على المنتجات المختارة فقط
       if (selectedIds.length > 0) {
         const { error: enableError } = await supabase
           .from("products")
@@ -117,7 +116,6 @@ export default function AdminDeals() {
         if (enableError) throw new Error(enableError.message);
       }
 
-      // 2. إيقاف العرض عن أي منتج غير محدد في الـ Checkbox
       const unselectedIds = products
         .map((p: any) => String(p.id))
         .filter((id) => !selectedIds.includes(id));
@@ -169,10 +167,10 @@ export default function AdminDeals() {
         </p>
       </div>
 
-      {/* شريط التحكم في الخصم والمدة */}
+      {/* manage discount and duration discount*/}
       <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm space-y-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {/* نسبة الخصم */}
+          {/* discount*/}
           <div className="flex flex-col gap-1.5">
             <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-gray-500">
               <Tag className="h-3.5 w-3.5 text-[#0b3d2e]" />
@@ -189,7 +187,7 @@ export default function AdminDeals() {
             />
           </div>
 
-          {/* قائمة اختيار مدة العرض */}
+          {/* discount duration*/}
           <div className="flex flex-col gap-1.5">
             <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase text-gray-500">
               <Clock className="h-3.5 w-3.5 text-[#0b3d2e]" />
@@ -233,7 +231,7 @@ export default function AdminDeals() {
         )}
       </div>
 
-      {/* قائمة المنتجات مع Checkbox */}
+      {/* products menu with Checkbox */}
       <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm space-y-4">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1 max-w-sm">

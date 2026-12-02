@@ -21,13 +21,11 @@ export default function ContactUs() {
     e.preventDefault();
     setLoading(true);
 
-    // محاكاة إرسال الرسالة
     setTimeout(() => {
       setLoading(false);
       setSuccess(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
 
-      // إخفاء رسالة النجاح بعد 4 ثوانٍ
       setTimeout(() => setSuccess(false), 4000);
     }, 1000);
   };

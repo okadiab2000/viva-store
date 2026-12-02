@@ -24,12 +24,11 @@ type UseProductsArg =
 
 function useProducts(arg: UseProductsArg = {}) {
   const [searchParams] = useSearchParams();
-  const queryClient = useQueryClient(); // أضفنا الـ QueryClient هنا
+  const queryClient = useQueryClient();
 
   const currentPage = Number(searchParams.get("page")) || 1;
   const renderProducts = 30;
 
-  // جلب الـ category إما من الـ URL query parameters أو من الـ argument المرر
   const urlCategory = searchParams.get("category") || undefined;
 
   const searchValue = typeof arg === "object" ? arg.searchValue : undefined;
@@ -52,9 +51,7 @@ function useProducts(arg: UseProductsArg = {}) {
 
   const totalPages: number = data?.pages || 1;
 
-  // --- التحميل المسبق (Prefetching) للصفحات المجاورة ---
   useEffect(() => {
-    // 1. التحميل المسبق للصفحة التالية (إذا لم نكن قد وصلنا للنهاية بعد)
     if (currentPage < totalPages) {
       queryClient.prefetchQuery({
         queryKey: [
@@ -76,7 +73,6 @@ function useProducts(arg: UseProductsArg = {}) {
       });
     }
 
-    // 2. التحميل المسبق للصفحة السابقة (إذا كنا في صفحة أكبر من 1)
     if (currentPage > 1) {
       queryClient.prefetchQuery({
         queryKey: [

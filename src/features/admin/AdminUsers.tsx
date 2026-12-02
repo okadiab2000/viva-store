@@ -86,7 +86,7 @@ export default function AdminUsers() {
         </p>
       </div>
 
-      {/* قسم طلبات التحويل لـ Supplier */}
+      {/* Supplier requests */}
       <section className="rounded-3xl border border-amber-200 bg-amber-50/50 p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-[#0b3d2e]">
@@ -143,7 +143,7 @@ export default function AdminUsers() {
         )}
       </section>
 
-      {/* جدول جميع المستخدمين */}
+      {/* users table*/}
       <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm overflow-x-auto">
         <h3 className="mb-4 text-base font-black text-[#0b3d2e]">
           All Accounts ({users.length})

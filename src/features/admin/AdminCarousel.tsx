@@ -15,7 +15,6 @@ export default function AdminCarousel() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSlide, setEditingSlide] = useState<any>(null);
 
-  // الحقول المحدثة بالكامل مع ألوان الزر والنصوص
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [badge, setBadge] = useState("FEATURED COLLECTION");
@@ -23,8 +22,8 @@ export default function AdminCarousel() {
   const [buttonLink, setButtonLink] = useState("/shop");
   const [imageUrl, setImageUrl] = useState("");
   const [bgColor, setBgColor] = useState("#0b3d2e");
-  const [buttonBgColor, setButtonBgColor] = useState("#ffffff"); // ⬅️ لون الزر الجديد
-  const [textColor, setTextColor] = useState("#ffffff"); // ⬅️ لون النصوص الجديد
+  const [buttonBgColor, setButtonBgColor] = useState("#ffffff");
+  const [textColor, setTextColor] = useState("#ffffff");
 
   const [submitting, setSubmitting] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -210,7 +209,7 @@ export default function AdminCarousel() {
         </div>
       )}
 
-      {/* Modal النموذج */}
+      {/* Modal  */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm overflow-y-auto py-10">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative border border-gray-100 my-auto">
@@ -341,7 +340,7 @@ export default function AdminCarousel() {
                 </div>
               </div>
 
-              {/* قسم التحكم في الألوان الثلاثة (الخلفية، الزر، النصوص) */}
+              {/* change background, text, button */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="flex flex-col gap-1">
                   <label className="text-[10px] font-bold text-gray-500 uppercase">

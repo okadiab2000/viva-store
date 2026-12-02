@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { FaLightbulb, FaArrowRight } from "react-icons/fa";
 
 export default function Inspiration() {
-  // بيانات وهمية لأفكار ملهمة أو إطلالات (يمكنك استبدالها بمنتجات أو صور حقيقية)
   const inspirations = [
     {
       id: 1,

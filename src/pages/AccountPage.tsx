@@ -33,7 +33,6 @@ export default function AccountPage() {
 
   const navigate = useNavigate();
 
-  // دالة لجلب أو إنشاء الـ Profile بأمان
   const fetchProfile = async (currentUser: any) => {
     try {
       const { data, error } = await supabase
@@ -58,7 +57,7 @@ export default function AccountPage() {
               id: currentUser.id,
               email: currentUser.email,
               full_name: currentUser.user_metadata?.full_name || "User",
-              role: "customer", // يبدأ دائماً كـ customer
+              role: "customer",
               supplier_request: wantsSupplier ? "pending" : "none",
             },
           ])
@@ -138,7 +137,7 @@ export default function AccountPage() {
           options: {
             data: {
               full_name: name,
-              role: "customer", // يبدأ دائماً كـ customer
+              role: "customer",
               supplier_request: isRequestingSupplier ? "pending" : "none",
             },
           },
@@ -190,6 +189,9 @@ export default function AccountPage() {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/home`,
+        },
       });
       if (error) throw error;
     } catch (err: any) {
@@ -212,13 +214,11 @@ export default function AccountPage() {
     );
   }
 
-  // التوجيه الفوري لو تمت الموافقة عليه كـ Supplier
   if (user) {
     if (profile?.role === "supplier") {
       return <SupplierDashboard profile={profile} />;
     }
 
-    // شاشة العميل العادي (Customer)
     return (
       <main className="mx-auto max-w-md px-4 py-16">
         <div className="rounded-3xl bg-white border border-gray-100 shadow-2xl p-8 md:p-10 text-center">
@@ -237,7 +237,6 @@ export default function AccountPage() {
           </h1>
           <p className="text-gray-400 text-xs mb-6">{user.email}</p>
 
-          {/* تنبيه حالة طلب الـ Supplier */}
           {profile?.supplier_request === "pending" && (
             <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left text-xs text-amber-800">
               <FaClock className="mt-0.5 shrink-0 text-amber-600" />
@@ -273,7 +272,6 @@ export default function AccountPage() {
             </div>
           </div>
 
-          {/* زر تقديم طلب ترقية لـ Supplier لو حسابه Customer عادي */}
           {profile?.role === "customer" &&
             (!profile?.supplier_request ||
               profile?.supplier_request === "none") && (
@@ -302,7 +300,6 @@ export default function AccountPage() {
     );
   }
 
-  // نموذج تسجيل الدخول / التسجيل
   return (
     <main className="mx-auto max-w-md px-4 py-16">
       <div className="rounded-3xl bg-white border border-gray-100 shadow-2xl p-8 md:p-10">

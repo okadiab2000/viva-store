@@ -1,14 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { FaBars, FaChevronDown, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { supabase } from "@/services/supabase"; // تأكد من استيراد الـ supabase client
+import { supabase } from "@/services/supabase";
 
 export default function CategoriesDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const [categories, setCategories] = useState<string[]>([]);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // جلب كل الأقسام الفريدة مرة واحدة عند تحميل المكون لكي لا تتغير أبداً عند الفلترة
   useEffect(() => {
     async function fetchAllCategories() {
       try {
@@ -34,7 +33,6 @@ export default function CategoriesDropdown() {
     fetchAllCategories();
   }, []);
 
-  // إغلاق القائمة عند النقر خارجها
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -50,7 +48,7 @@ export default function CategoriesDropdown() {
 
   return (
     <div className="relative inline-block" ref={dropdownRef}>
-      {/* زر "All Categories" */}
+      {/* button "All Categories" */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-3 rounded-full bg-[#0b3d2e] px-6 py-3.5 text-white shadow-md transition hover:bg-[#0f523d]"
@@ -62,7 +60,7 @@ export default function CategoriesDropdown() {
         />
       </button>
 
-      {/* القائمة المنسدلة (Dropdown List) */}
+      {/* (Dropdown List) */}
       {isOpen && (
         <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-white border border-gray-100 shadow-2xl z-50 overflow-hidden animate-fade-in">
           {/* Header */}

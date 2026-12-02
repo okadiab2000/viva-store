@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaEnvelope } from "react-icons/fa";
 import { LuBadgeCheck } from "react-icons/lu";
-import { supabase } from "@/services/supabase"; // تأكد من مسار الـ supabase client لديك
+import { supabase } from "@/services/supabase";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
@@ -31,7 +31,6 @@ export default function Newsletter() {
 
       if (error) {
         if (error.code === "23505") {
-          // خطأ تكرار البريد الإلكتروني
           setMessage({
             text: "This email is already subscribed!",
             type: "error",
@@ -58,9 +57,7 @@ export default function Newsletter() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 my-8">
-      {/* صندوق الـ Newsletter الرئيسي */}
       <div className="bg-[#0b3d2e] rounded-3xl p-8 md:p-12 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
-        {/* الجزء الأيسر: العنوان والوصف */}
         <div className="flex items-center gap-6 text-center lg:text-left flex-col lg:flex-row">
           <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white text-[#0b3d2e] text-3xl shadow-md">
             <FaEnvelope />
@@ -76,7 +73,6 @@ export default function Newsletter() {
           </div>
         </div>
 
-        {/* الجزء الأيمن: نموذج الإدخال (Form) */}
         <div className="w-full lg:w-auto flex flex-col items-center lg:items-start">
           <form
             onSubmit={handleSubscribe}
@@ -99,13 +95,11 @@ export default function Newsletter() {
             </button>
           </form>
 
-          {/* ملاحظة الخصوصية */}
           <div className="flex items-center gap-1.5 text-[11px] text-white/70 mt-2.5 ml-1">
             <LuBadgeCheck className="text-emerald-400 text-sm" />
             <span>We respect your privacy. Unsubscribe anytime.</span>
           </div>
 
-          {/* رسائل النجاح أو الخطأ */}
           {message && (
             <div
               className={`mt-3 p-2.5 rounded-xl text-xs font-bold text-center w-full ${
@@ -120,7 +114,7 @@ export default function Newsletter() {
         </div>
       </div>
 
-      {/* شريط المميزات السفلي (Free Shipping, Easy Returns, etc.) */}
+      {/* (Free Shipping, Easy Returns, etc.) */}
       <div className="mt-6 bg-white rounded-3xl p-6 border border-gray-100 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-gray-800">
         <div className="flex items-center gap-4">
           <div className="text-2xl text-[#0b3d2e]">🚚</div>

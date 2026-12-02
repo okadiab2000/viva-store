@@ -74,7 +74,7 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
-import { supabase } from "@/services/supabase"; // تأكد من مسار الـ supabase لديك
+import { supabase } from "@/services/supabase";
 
 type CartContextValue = {
   cart: CartProduct[];
@@ -94,22 +94,18 @@ export default function ContextProvider({ children }: { children: ReactNode }) {
   const [wishlist, setWishlist] = useState<Product[]>([]);
   const [user, setUser] = useState<any>(null);
 
-  // 1. تتبع حالة المستخدم (تسجيل الدخول / الخروج) وجلب بياناته الخاصة فقط
   useEffect(() => {
-    // جلب الجلسة الحالية عند الفتح
     supabase.auth.getSession().then(({ data: { session } }) => {
       const currentUser = session?.user ?? null;
       setUser(currentUser);
       if (currentUser) {
         fetchUserData(currentUser.id);
       } else {
-        // [الخصوصية التامة] إذا لم يكن مسجلاً، تفريغ السلة والمفضلة تماماً
         setCart([]);
         setWishlist([]);
       }
     });
 
-    // مراقبة أي تغيير في حالة الـ Auth (مثل تسجيل الخروج Sign Out أو الدخول)
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -117,7 +113,6 @@ export default function ContextProvider({ children }: { children: ReactNode }) {
       setUser(currentUser);
 
       if (!currentUser) {
-        // فور تسجيل الخروج، يتم مسح البيانات الحساسة من الواجهة تماماً
         setCart([]);
         setWishlist([]);
         localStorage.removeItem("cart");
@@ -130,9 +125,7 @@ export default function ContextProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  // دالة لجلب سلة ومفضلة المستخدم الخاص من Supabase أو الـ LocalStorage الخاص به
   const fetchUserData = async (userId: string) => {
-    // يمكنك اعتماد قاعدة البيانات أو الحفظ المحلي مع ربطه بمعرف المستخدم
     const savedCart = localStorage.getItem(`cart_${userId}`);
     const savedWishlist = localStorage.getItem(`wishlist_${userId}`);
 
@@ -140,7 +133,6 @@ export default function ContextProvider({ children }: { children: ReactNode }) {
     if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
   };
 
-  // 2. حفظ بيانات السلة مرتبطة بحساب المستخدم الحالي فقط في الـ LocalStorage (أو قاعدة البيانات)
   useEffect(() => {
     if (user) {
       localStorage.setItem(`cart_${user.id}`, JSON.stringify(cart));
@@ -154,9 +146,8 @@ export default function ContextProvider({ children }: { children: ReactNode }) {
   }, [wishlist, user]);
 
   const addToCart = (product: Product) => {
-    // حماية إضافية: منع الإضافة إذا لم يكن المستخدم مسجلاً للدخول
     if (!user) {
-      window.location.href = "/account"; // أو استخدام الـ navigate الخاص بالـ Router
+      window.location.href = "/account";
       return;
     }
 

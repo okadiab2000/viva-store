@@ -7,7 +7,7 @@ import {
   LuLock,
   LuHeadphones,
 } from "react-icons/lu";
-import { supabase } from "@/services/supabase"; // تأكد من مسار الـ supabase client لديك
+import { supabase } from "@/services/supabase";
 
 const perks = [
   { icon: LuTruck, title: "Free Shipping", text: "On orders over $49" },
@@ -35,7 +35,7 @@ export default function Newsletter() {
 
       if (error) {
         if (error.code === "23505") {
-          setStatus("exists"); // البريد مسجل مسبقاً
+          setStatus("exists");
         } else {
           throw error;
         }

@@ -72,7 +72,6 @@ export default function RateUs() {
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // 1. جلب المستخدم الحالي ودوره من profiles
   const { data: sessionInfo } = useQuery({
     queryKey: ["rate-us-user"],
     queryFn: async () => {
@@ -97,7 +96,6 @@ export default function RateUs() {
     },
   });
 
-  // 2. جلب التقييمات المعتمدة للعرض العام
   const { data: reviews = [], isLoading } = useQuery({
     queryKey: ["store-reviews-public"],
     queryFn: async () => {
@@ -112,7 +110,6 @@ export default function RateUs() {
     },
   });
 
-  // 3. إذا كان المستخدم buyer، نجلب طلباته لتحديد الطلبات غير المقيمة
   const isBuyer = sessionInfo?.role === "buyer";
 
   const { data: eligibleOrders = [] } = useQuery({

@@ -9,7 +9,6 @@ export default function AdminLinkButton() {
 
   useEffect(() => {
     async function checkOwnerRole() {
-      // 1. جلب الجلسة الحالية للمستخدم
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -20,14 +19,12 @@ export default function AdminLinkButton() {
         return;
       }
 
-      // 2. التحقق من دور المستخدم (role) في جدول الـ profiles
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
         .eq("id", session.user.id)
         .single();
 
-      // 3. إذا كان الدور owner، نجعل المتغير true
       if (profile && profile.role === "owner") {
         setIsOwner(true);
       }
@@ -38,7 +35,6 @@ export default function AdminLinkButton() {
     checkOwnerRole();
   }, []);
 
-  // إذا كان جاري التحميل أو المستخدم ليس Owner، لا يتم عرض الزر نهائياً
   if (loading || !isOwner) return null;
 
   return (

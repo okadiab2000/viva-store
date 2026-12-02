@@ -22,7 +22,7 @@ export default function CartWishlistDropdown({
   const linkPath = isCart ? "/cart" : "/wishlist";
   const Icon = isCart ? FaShoppingCart : FaHeart;
 
-  // إغلاق القائمة عند النقر خارجها
+  // close menu when click out
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -38,7 +38,6 @@ export default function CartWishlistDropdown({
 
   return (
     <div className="relative" ref={dropdownRef}>
-      {/* زر الأيقونة الذي يتم النقر عليه */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label={title}
@@ -55,7 +54,7 @@ export default function CartWishlistDropdown({
         <span className="text-xs font-semibold">{title}</span>
       </button>
 
-      {/* القائمة المندلة (Dropdown List) */}
+      {/* (Dropdown List) */}
       {isOpen && (
         <div className="absolute right-0 mt-3 w-80 rounded-2xl bg-white border border-gray-100 shadow-2xl z-50 overflow-hidden animate-fade-in">
           {/* Header */}

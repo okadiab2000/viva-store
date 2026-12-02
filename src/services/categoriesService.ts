@@ -8,7 +8,6 @@ export async function categoriesService() {
     }
 
     const result = await response.json();
-    // console.log(result.data);
 
     return result.data.sub_category_1 || result;
   } catch (error: any) {

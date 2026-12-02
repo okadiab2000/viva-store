@@ -52,7 +52,6 @@ export default function ProductDetails() {
     : data?.products?.[0] || data;
   const { cart, setCart } = useCart();
 
-  // التحقق مما إذا كان المنتج الحالي موجوداً في العربة أم لا
   const productId = productData?.id || id;
   const isItemInCart = cart.some((item: any) => item.id === productId);
 
@@ -67,7 +66,6 @@ export default function ProductDetails() {
     discount_price = null,
   } = productData || {};
 
-  // 🔍 معالجة الصور بذكاء
   const allImages = useMemo(() => {
     let list: string[] = [];
 
@@ -92,7 +90,6 @@ export default function ProductDetails() {
 
   const cleanDescription = decodeHtml(description || "");
 
-  // تحميل الصورة الافتراضية عند جاهزية البيانات
   useEffect(() => {
     if (allImages.length > 0) {
       setSelectedImage(allImages[0]);
@@ -116,7 +113,6 @@ export default function ProductDetails() {
     );
   }
 
-  // حساب السعر الفعّال مع مراعاة انتهاء صلاحية العرض لحظياً
   const dealPricing = getProductPricing(productData);
   const isDealStillLive =
     dealPricing.isDealActive &&

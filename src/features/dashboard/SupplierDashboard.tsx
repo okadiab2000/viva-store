@@ -25,7 +25,6 @@ export default function SupplierDashboard({ profile }: { profile: any }) {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
 
-  // إدارة الصور القديمة والجديدة
   const [existingImages, setExistingImages] = useState<string[]>([]);
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
@@ -54,7 +53,6 @@ export default function SupplierDashboard({ profile }: { profile: any }) {
     navigate("/account");
   };
 
-  // دوال إعادة ترتيب وحذف الصور القديمة أثناء التعديل
   const moveExistingImage = (index: number, direction: "up" | "down") => {
     const newImages = [...existingImages];
     const targetIndex = direction === "up" ? index - 1 : index + 1;
@@ -77,7 +75,6 @@ export default function SupplierDashboard({ profile }: { profile: any }) {
     try {
       let uploadedImageUrls: string[] = [];
 
-      // 1. رفع الصور الجديدة إن وجدت
       if (imageFiles.length > 0) {
         for (const file of imageFiles) {
           const fileExt = file.name.split(".").pop();
@@ -103,7 +100,6 @@ export default function SupplierDashboard({ profile }: { profile: any }) {
       const finalPrice =
         originalPrice - (originalPrice * discountPercent) / 100;
 
-      // 2. دمج الصور القديمة المتبقية مع الصور الجديدة المرفوعة حديثاً
       const finalImagesList = [...existingImages, ...uploadedImageUrls];
 
       if (editingProductId) {
@@ -142,7 +138,6 @@ export default function SupplierDashboard({ profile }: { profile: any }) {
         setSuccessMsg("Product added successfully!");
       }
 
-      // إعادة تعيين الحقول
       setTitle("");
       setPrice("");
       setDiscount("0");

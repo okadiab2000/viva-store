@@ -12,7 +12,6 @@ export default function TrackOrder() {
   const [email, setEmail] = useState("");
   const [searched, setSearched] = useState(false);
 
-  // بيانات وهمية لمحاكاة تتبع الطلب عند البحث
   const [orderStatus] = useState({
     status: "Shipping", // Pending, Processing, Shipping, Delivered
     date: "June 8, 2026",

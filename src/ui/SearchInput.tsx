@@ -1,7 +1,7 @@
 import useProducts from "@/hooks/useProducts";
 import { LuSearch } from "react-icons/lu";
 import { FaDeleteLeft } from "react-icons/fa6";
-import { Link } from "react-router-dom"; // 1. استيراد useSearchParams
+import { Link } from "react-router-dom"; //
 
 function SearchInput({
   search,
@@ -13,8 +13,6 @@ function SearchInput({
   setSearch: any;
 }) {
   const { data, isLoading } = useProducts(searchValue);
-  // const navigate = useNavigate();
-  // const [searchParams, setSearchParams] = useSearchParams(); // 2. تعريف الـ searchParams
 
   return (
     <div className="hidden max-w-2xl flex-1 items-center rounded-2xl bg-white shadow-sm md:flex relative">
@@ -47,7 +45,6 @@ function SearchInput({
             </p>
           ) : data?.products && data.products.length > 0 ? (
             data.products.map((product: any) => {
-              // 🔍 استخراج الصورة بأمان تام بجميع الطرق المحتملة
               const productImage =
                 Array.isArray(product.images) && product.images.length > 0
                   ? product.images[0]
