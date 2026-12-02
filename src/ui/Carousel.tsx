@@ -16,11 +16,9 @@ type CarouselSlide = {
   button_link?: string;
 };
 
-// البيانات الافتراضية لمنع وميض أو تأخير ظهور الشاشات
-
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [slides, setSlides] = useState<CarouselSlide[]>([]); // تبدأ بالافتراضي لمنع الـ Flicker
+  const [slides, setSlides] = useState<CarouselSlide[]>([]);
 
   useEffect(() => {
     async function fetchSlides() {
@@ -30,7 +28,7 @@ export function HeroCarousel() {
         .order("display_order", { ascending: true });
 
       if (!error && data && data.length > 0) {
-        setSlides(data); // تحديث الداتا بالحلافة الحقيقية من Supabase
+        setSlides(data);
       }
     }
     fetchSlides();
@@ -52,9 +50,8 @@ export function HeroCarousel() {
     <section className="mx-auto max-w-7xl px-4 mt-6">
       <div
         style={slide.bg_color ? { backgroundColor: slide.bg_color } : {}}
-        className="relative overflow-hidden rounded-3xl bg-[#0b3d2e] text-white shadow-xl transition-all duration-700 p-8 md:p-16 flex flex-col md:flex-row items-center justify-between min-h-105"
+        className="relative overflow-hidden rounded-3xl bg-[#0b3d2e] text-white shadow-xl transition-all duration-700 px-8 pt-8 pb-14 md:p-16 flex flex-col md:flex-row items-center justify-between min-h-105"
       >
-        {/* النصوص والزر */}
         <div className="z-10 max-w-lg space-y-4 text-center md:text-left">
           <span className="inline-block bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-emerald-200">
             {slide.badge || "FEATURED COLLECTION"}
@@ -89,7 +86,6 @@ export function HeroCarousel() {
           </div>
         </div>
 
-        {/* الصورة */}
         <div className="z-10 mt-8 md:mt-0 w-full md:w-1/2 flex justify-center">
           <div className="relative h-64 md:h-80 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
             <img
@@ -100,11 +96,12 @@ export function HeroCarousel() {
           </div>
         </div>
 
-        {/* مؤشرات التبديل السفلية */}
-        <div className="absolute bottom-6 left-1/2 md:left-16 transform -translate-x-1/2 md:translate-x-0 flex gap-2 z-20">
+        <div className="absolute bottom-4 md:bottom-6 left-1/2 md:left-16 transform -translate-x-1/2 md:translate-x-0 flex gap-2.5 z-20">
           {slides.map((_, idx) => (
             <button
               key={idx}
+              type="button"
+              aria-label={`Go to slide ${idx + 1}`}
               onClick={() => setCurrentSlide(idx)}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 currentSlide === idx

@@ -25,18 +25,19 @@ type NavProps = {
 function NavAction({ icon: Icon, label, count, onClick }: NavProps) {
   return (
     <button
+      type="button"
       onClick={onClick}
       className="relative flex flex-col items-center gap-0.5 text-[#0b3d2e] transition hover:opacity-70"
     >
       <span className="relative">
-        <Icon className="text-3xl" />
+        <Icon className="text-2xl sm:text-3xl" />
         {((count && count > 0) || count === 0) && (
-          <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#0b3d2e] text-xs font-semibold text-white">
+          <span className="absolute -right-2 -top-2 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#0b3d2e] text-[10px] sm:text-xs font-semibold text-white">
             {count}
           </span>
         )}
       </span>
-      <span className="text-xs">{label}</span>
+      <span className="text-[11px] sm:text-xs">{label}</span>
     </button>
   );
 }
@@ -88,13 +89,14 @@ function NavDropdown({
       />
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-80 rounded-2xl bg-white border border-gray-100 shadow-2xl z-50 overflow-hidden animate-fade-in">
+        <div className="absolute right-0 mt-3 w-72 sm:w-80 rounded-2xl bg-white border border-gray-100 shadow-2xl z-50 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between bg-[#0b3d2e] px-4 py-3 text-white">
             <span className="font-bold text-sm">
               {title} ({items.length})
             </span>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
               className="text-white/80 hover:text-white transition"
             >
@@ -144,6 +146,7 @@ function NavDropdown({
                       )}
                     </div>
                     <button
+                      type="button"
                       onClick={() => {
                         if (item.id !== undefined) onRemove(item.id);
                       }}
@@ -200,7 +203,7 @@ export default function Header() {
 
       setSearchParams(newParams);
     }
-  }, [searchValue]);
+  }, [searchValue, searchParams, setSearchParams]);
 
   const removeFromCart = (id: string) => {
     setCart((prev) => prev.filter((item) => item.id !== id));
@@ -216,56 +219,73 @@ export default function Header() {
 
   return (
     <header className="w-full bg-[#f7f6f3]">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-5">
-        {/* Logo */}
-        <Link to="/home" className="flex shrink-0 items-center gap-3">
-          <span className="relative flex h-14 w-12 items-center justify-center rounded-lg border-2 border-green-700 text-green-700">
-            <LuShoppingBag className="absolute -top-3 text-2xl" />
-            <LuLeaf className="mt-2 text-2xl" />
-          </span>
-          <span className="leading-none">
-            <span className="block text-4xl font-light tracking-[0.15em] text-[#0b3d2e]">
-              ViVA
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3.5 md:flex-row md:items-center md:justify-between md:gap-6 md:py-5">
+        {/* Top Row: Logo + Actions */}
+        <div className="flex w-full items-center justify-between md:w-auto md:flex-1 md:gap-6">
+          {/* Logo */}
+          <Link
+            to="/home"
+            className="flex shrink-0 items-center gap-2.5 sm:gap-3"
+          >
+            <span className="relative flex h-11 w-10 sm:h-14 sm:w-12 items-center justify-center rounded-lg border-2 border-green-700 text-green-700">
+              <LuShoppingBag className="absolute -top-2.5 sm:-top-3 text-xl sm:text-2xl" />
+              <LuLeaf className="mt-1.5 sm:mt-2 text-xl sm:text-2xl" />
             </span>
-            <span className="mt-1 block text-[10px] font-medium tracking-[0.35em] text-[#0b3d2e]">
-              LIVE BETTER
+            <span className="leading-none">
+              <span className="block text-2xl sm:text-4xl font-light tracking-[0.15em] text-[#0b3d2e]">
+                ViVA
+              </span>
+              <span className="mt-1 block text-[9px] sm:text-[10px] font-medium tracking-[0.28em] sm:tracking-[0.35em] text-[#0b3d2e]">
+                LIVE BETTER
+              </span>
             </span>
-          </span>
-        </Link>
-
-        {/* Search */}
-        <SearchInput
-          search={search}
-          searchValue={searchValue}
-          setSearch={setSearch}
-        />
-
-        {/* Actions */}
-        <nav className="flex items-center gap-8">
-          <Link to="/account">
-            <NavAction icon={LuUser} label="Account" />
           </Link>
 
-          {/* Wishlist with Dropdown */}
-          <NavDropdown
-            type="wishlist"
-            items={wishlist || []}
-            onRemove={removeFromWishlist}
-            icon={LuHeart}
-            label="Wishlist"
-            count={wishlistCount}
-          />
+          {/* Desktop Search */}
+          <div className="hidden flex-1 md:block">
+            <SearchInput
+              search={search}
+              searchValue={searchValue}
+              setSearch={setSearch}
+            />
+          </div>
 
-          {/* Cart with Dropdown */}
-          <NavDropdown
-            type="cart"
-            items={cart}
-            onRemove={removeFromCart}
-            icon={LuShoppingCart}
-            label="Cart"
-            count={cartCount}
+          {/* Actions */}
+          <nav className="flex shrink-0 items-center gap-3 sm:gap-8">
+            <Link to="/account">
+              <NavAction icon={LuUser} label="Account" />
+            </Link>
+
+            {/* Wishlist with Dropdown */}
+            <NavDropdown
+              type="wishlist"
+              items={wishlist || []}
+              onRemove={removeFromWishlist}
+              icon={LuHeart}
+              label="Wishlist"
+              count={wishlistCount}
+            />
+
+            {/* Cart with Dropdown */}
+            <NavDropdown
+              type="cart"
+              items={cart}
+              onRemove={removeFromCart}
+              icon={LuShoppingCart}
+              label="Cart"
+              count={cartCount}
+            />
+          </nav>
+        </div>
+
+        {/* Mobile Search Row */}
+        <div className="w-full md:hidden">
+          <SearchInput
+            search={search}
+            searchValue={searchValue}
+            setSearch={setSearch}
           />
-        </nav>
+        </div>
       </div>
     </header>
   );
